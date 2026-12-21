@@ -61,9 +61,15 @@ class DidlogicFrameSerializer(FrameSerializer):
                 audio_in_enabled=True,
                 audio_out_enabled=True,
                 add_wav_header=False,
-                vad_analyzer=SileroVADAnalyzer(),
                 serializer=serializer,
             ),
+        )
+
+    Voice activity detection goes on the user aggregator, not the transport::
+
+        context_aggregator = LLMContextAggregatorPair(
+            context,
+            user_params=LLMUserAggregatorParams(vad_analyzer=SileroVADAnalyzer()),
         )
 
     With the development runner, select the ``websocket`` transport and name this

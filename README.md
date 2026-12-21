@@ -60,7 +60,6 @@ transport = FastAPIWebsocketTransport(
         audio_in_enabled=True,
         audio_out_enabled=True,
         add_wav_header=False,
-        vad_analyzer=SileroVADAnalyzer(),
         serializer=DidlogicFrameSerializer(),
     ),
 )
@@ -68,6 +67,23 @@ transport = FastAPIWebsocketTransport(
 
 That is the whole integration. Everything else in the pipeline — STT, LLM, TTS —
 is ordinary Pipecat.
+
+Voice activity detection does not go on the transport: in Pipecat 1.x the
+transport params have no `vad_analyzer` and silently drop one. Give it to the
+user aggregator instead:
+
+```python
+from pipecat.audio.vad.silero import SileroVADAnalyzer
+from pipecat.processors.aggregators.llm_response_universal import (
+    LLMContextAggregatorPair,
+    LLMUserAggregatorParams,
+)
+
+context_aggregator = LLMContextAggregatorPair(
+    context,
+    user_params=LLMUserAggregatorParams(vad_analyzer=SileroVADAnalyzer()),
+)
+```
 
 ### Options
 
