@@ -28,6 +28,8 @@ from pipecat.frames.frames import (
 from pipecat.processors.frame_processor import FrameProcessorSetup
 from pipecat.serializers.base_serializer import FrameSerializer
 
+from . import __version__
+
 
 class DidlogicFrameSerializer(FrameSerializer):
     """Serializer for the didlogic WebSocket call protocol.
@@ -88,7 +90,7 @@ class DidlogicFrameSerializer(FrameSerializer):
     ``start`` this serializer otherwise learns the call from — a server that
     inspects the handshake itself, for instance. Pass what it parsed to the
     constructor; audio, DTMF, ``answered`` and ``stop`` are unaffected either
-    way.
+    way. The message naming this package answers ``start``, so it is not sent then.
 
     To greet only once the far end is listening::
 
@@ -255,7 +257,8 @@ class DidlogicFrameSerializer(FrameSerializer):
 
         Returns:
             A frame for the pipeline, or None when the message needs no frame of
-            its own — ``start`` is recorded rather than forwarded.
+            its own. ``start`` is recorded and answered: the frame returned for it
+            tells the platform this module's name and version.
         """
         message = self._parse(data)
         if message is None:
@@ -269,7 +272,9 @@ class DidlogicFrameSerializer(FrameSerializer):
         if event == "start":
             self._handle_start(message)
 
-            return None
+            return OutputTransportMessageUrgentFrame(
+                message={"event": "client_info", "name": "pipecat-didlogic", "version": __version__}
+            )
 
         if event == "answered":
             self._answered = True
