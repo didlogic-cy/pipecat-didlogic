@@ -23,6 +23,10 @@ Maintained by didlogic. We run the platform this talks to.
 - **`answered`**, surfaced as an `InputTransportMessageFrame`. On an outbound
   call the platform answers your leg as soon as it has sent `start`, which is
   before the person has picked up; `answered` is what says they are there.
+- **Naming itself.** When a call starts, the serializer sends one message with this
+  package's name and version, so didlogic can tell which client a call uses. There is
+  nothing to set up. The message is not sent if your server reads `start` itself, or if
+  a processor in your pipeline does not push on frames it does not handle.
 
 The protocol itself is documented at
 [docs.didlogic.com](https://docs.didlogic.com/docs/guides/apps-developer-tools/websocket-calls).

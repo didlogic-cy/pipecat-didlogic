@@ -5,6 +5,15 @@ All notable changes to **pipecat-didlogic** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- The serializer sends the package name and version to didlogic once, when a call
+  starts: `{"event": "client_info", "name": "pipecat-didlogic", "version": "1.1.0"}`. Bots
+  need no change. The message is not sent when a server reads `start` itself, or when
+  a processor in the pipeline does not push on frames it does not handle.
+
 ## [1.0.3] - 2026-12-21
 
 ### Fixed

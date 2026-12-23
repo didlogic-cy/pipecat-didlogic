@@ -90,7 +90,7 @@ class DidlogicFrameSerializer(FrameSerializer):
     ``start`` this serializer otherwise learns the call from — a server that
     inspects the handshake itself, for instance. Pass what it parsed to the
     constructor; audio, DTMF, ``answered`` and ``stop`` are unaffected either
-    way.
+    way. The message naming this package answers ``start``, so it is not sent then.
 
     To greet only once the far end is listening::
 
