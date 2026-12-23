@@ -22,7 +22,7 @@ from pipecat.frames.frames import (
     OutputTransportMessageUrgentFrame,
 )
 
-from pipecat_didlogic import DidlogicFrameSerializer
+from pipecat_didlogic import DidlogicFrameSerializer, __version__
 from tests.helpers import frame_processor_setup
 
 SAMPLE_RATE = 24000
@@ -87,9 +87,12 @@ class TestSerialize(DidlogicSerializerTest):
 
 
 class TestStartHandshake(DidlogicSerializerTest):
-    async def test_start_is_recorded_rather_than_forwarded(self):
-        self.assertIsNone(await self.serializer.deserialize(start_message()))
-        self.assertEqual(self.serializer.call_id, CALL_ID)
+    async def test_start_is_answered_with_the_module_name_and_version(self):
+        frame = await self.serializer.deserialize(start_message())
+        self.assertEqual(
+            json.loads(await self.serializer.serialize(frame)),
+            {"event": "client_info", "name": "pipecat-didlogic", "version": __version__},
+        )
 
     async def test_start_records_the_call(self):
         await self.serializer.deserialize(start_message(direction="outbound"))
